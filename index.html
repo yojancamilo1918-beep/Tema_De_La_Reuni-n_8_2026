@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python: Números Aleatorios y Operaciones con Matrices</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #2c3e50;
+            padding: 10px 10px 0 10px;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            padding: 12px 24px;
+            background: #34495e;
+            color: white;
+            border: none;
+            border-radius: 5px 5px 0 0;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button:hover {
+            background: #3d566e;
+        }
+        
+        .tab-button.active {
+            background: white;
+            color: #2c3e50;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 30px;
+            background: white;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin: 20px 0 10px;
+            font-size: 22px;
+        }
+        
+        p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+        
+        .story-paragraph {
+            font-size: 16px;
+            text-align: justify;
+        }
+        
+        .command-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .command-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .command-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-family: monospace;
+        }
+        
+        .command-card pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        
+        .command-card code {
+            background: #e1e8ed;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+            color: #2c3e50;
+        }
+        
+        .command-card p {
+            margin-bottom: 10px;
+            color: #666;
+        }
+        
+        .pdf-container {
+            width: 100%;
+            height: 800px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .note {
+            background: #f1f9ff;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .note p {
+            margin-bottom: 0;
+            color: #2c3e50;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+        }
+        
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'historia')">📜 Historia</button>
+            <button class="tab-button" onclick="openTab(event, 'comandos')">🔧 Comandos Matrices</button>
+            <button class="tab-button" onclick="openTab(event, 'random-pdf')">📄 Tipos de Random (PDF)</button>
+            <button class="tab-button" onclick="openTab(event, 'matrices-pdf')">📊 Operaciones con Matrices (PDF)</button>
+        </div>
+
+        <!-- Pestaña 1: Historia -->
+        <div id="historia" class="tab-content active">
+            <h1>Breve historia de los números aleatorios en Python</h1>
+            
+            <div class="story-paragraph">
+                <p>La historia de los números aleatorios en Python comienza en 1994 con el lanzamiento de Python 1.2, que incluía el módulo <code>random</code> original basado en el algoritmo Wichmann-Hill. Este algoritmo, publicado en 1982 por Brian Wichmann y David Hill, fue una revolución en su momento por su simplicidad y largo período. Los primeros desarrolladores de Python reconocieron rápidamente la necesidad de tener herramientas para simulaciones y juegos, integrando este generador pseudoaleatorio que se convertiría en la base para innumerables aplicaciones científicas y educativas.</p>
+                
+                <p>Con la llegada de Python 2.4 en 2004, el módulo <code>random</code> experimentó una transformación significativa al adoptar el algoritmo Mersenne Twister como generador por defecto. Desarrollado en 1997 por Makoto Matsumoto y Takuji Nishimura, este algoritmo ofrecía un período astronómicamente largo de 2^19937-1 y una distribución mucho más uniforme. Esta actualización posicionó a Python como una herramienta seria para investigación científica, permitiendo desde simulaciones físicas hasta modelos financieros complejos. La comunidad científica abrazó Python gracias a esta combinación de facilidad de uso y robustez estadística.</p>
+                
+                <p>El hito más reciente en esta evolución llegó en Python 3.6 con la introducción del módulo <code>secrets</code>, diseñado específicamente para aplicaciones criptográficas. Este módulo utiliza fuentes de aleatoriedad del sistema operativo, garantizando números impredecibles incluso para adversarios determinados. Paralelamente, bibliotecas como NumPy revolucionaron el campo con su módulo <code>numpy.random</code>, capaz de generar arrays completos de números aleatorios con velocidad C y soporte para distribuciones avanzadas. Hoy, Python ofrece un ecosistema completo de aleatoriedad que va desde juegos simples hasta criptografía de alto nivel y simulaciones científicas a gran escala.</p>
+            </div>
+            
+            <div class="note">
+                <p>💡 <strong>Dato curioso:</strong> El algoritmo Mersenne Twister utilizado en Python tiene un período tan largo (2^19937-1) que, incluso generando un número por nanosegundo, tomaría más de 10^6000 años en repetirse.</p>
+            </div>
+        </div>
+
+        <!-- Pestaña 2: Comandos para operaciones con matrices -->
+        <div id="comandos" class="tab-content">
+            <h1>Comandos para operaciones con matrices en Python</h1>
+            <p>A continuación se presentan los principales comandos y funciones para realizar operaciones con matrices usando NumPy, la biblioteca estándar para computación numérica en Python.</p>
+            
+            <div class="command-grid">
+                <div class="command-card">
+                    <h3>📥 Crear matrices</h3>
+                    <pre><code>import numpy as np
+
+# Desde lista
+A = np.array([[1, 2], [3, 4]])
+
+# Matriz de ceros
+zeros = np.zeros((3, 3))
+
+# Matriz identidad
+identidad = np.eye(4)
+
+# Matriz de unos
+unos = np.ones((2, 3))</code></pre>
+                </div>
+
+                <div class="command-card">
+                    <h3>➕ Suma y Resta</h3>
+                    <pre><code># Suma (mismas dimensiones)
+C = A + B
+
+# Resta
+D = A - B
+
+# Suma con escalar
+E = A + 5
+
+# Con función
+suma = np.add(A, B)</code></pre>
+                    <p><strong>Requisito:</strong> Mismas dimensiones o broadcasting</p>
+                </div>
+
+                <div class="command-card">
+                    <h3>✖️ Multiplicación</h3>
+                    <pre><code># Multiplicación matricial
+producto = np.dot(A, B)
+# o usando @ (Python 3.5+)
+producto = A @ B
+
+# Elemento a elemento
+elemento = A * B
+
+# Producto escalar
+escalar = np.vdot(A, B)</code></pre>
+                    <p><strong>Requisito:</strong> A: m×n, B: n×p</p>
+                </div>
+
+                <div class="command-card">
+                    <h3>🔄 Transpuesta y reshape</h3>
+                    <pre><code># Transpuesta
+AT = A.T
+AT = np.transpose(A)
+
+# Cambiar forma
+reshape = A.reshape(4, 2)
+
+# Aplanar
+vector = A.flatten()
+vector = A.ravel()</code></pre>
+                </div>
+
+                <div class="command-card">
+                    <h3>📊 Determinante e inversa</h3>
+                    <pre><code>from numpy import linalg
+
+# Determinante
+det = linalg.det(A)
+
+# Inversa
+inversa = linalg.inv(A)
+
+# Rango
+rango = linalg.matrix_rank(A)</code></pre>
+                    <p><strong>Requisito:</strong> Matriz cuadrada para det() e inv()</p>
+                </div>
+
+                <div class="command-card">
+                    <h3>🔍 Propiedades</h3>
+                    <pre><code># Dimensiones
+shape = A.shape
+
+# Número de elementos
+size = A.size
+
+# Tipo de datos
+dtype = A.dtype
+
+# Diagonal
+diagonal = np.diag(A)</code></pre>
+                </div>
+
+                <div class="command-card">
+                    <h3>⚙️ Operaciones avanzadas</h3>
+                    <pre><code># Autovalores y autovectores
+valores, vectores = linalg.eig(A)
+
+# Descomposición LU
+P, L, U = linalg.lu(A)
+
+# Norma
+norma = linalg.norm(A)
+
+# Traza
+traza = np.trace(A)</code></pre>
+                </div>
+
+                <div class="command-card">
+                    <h3>🔄 Concatenación</h3>
+                    <pre><code># Horizontal (aumentar columnas)
+hstack = np.hstack((A, B))
+
+# Vertical (aumentar filas)
+vstack = np.vstack((A, B))
+
+# Concatenar genérico
+concat = np.concatenate((A, B), axis=1)</code></pre>
+                </div>
+
+                <div class="command-card">
+                    <h3>✂️ División y slicing</h3>
+                    <pre><code># Seleccionar fila/columna
+fila = A[2, :]  # fila 2
+columna = A[:, 1]  # columna 1
+
+# Submatriz
+sub = A[1:4, 2:5]
+
+# Máscara booleana
+mascara = A[A > 5]</code></pre>
+                </div>
+
+                <div class="command-card">
+                    <h3>📐 Matrices de diferente tamaño</h3>
+                    <pre><code># Broadcasting (automático)
+# A: 3x3, B: 3x1
+resultado = A + B
+# B se repite en columnas
+
+# Expandir dimensiones
+B_expandido = B[:, np.newaxis]
+
+# Repetir para igualar
+B_repetido = np.tile(B, (1, 3))</code></pre>
+                </div>
+
+                <div class="command-card">
+                    <h3>🧮 Álgebra lineal</h3>
+                    <pre><code># Resolver sistema Ax = b
+x = linalg.solve(A, b)
+
+# Mínimos cuadrados
+solucion = linalg.lstsq(A, b)
+
+# Producto cruz (vectores)
+cruz = np.cross(v1, v2)
+
+# Producto punto
+punto = np.dot(v1, v2)</code></pre>
+                </div>
+            </div>
+
+            <div class="note">
+                <p>📌 <strong>Nota importante:</strong> Para matrices de diferentes tamaños, NumPy utiliza un mecanismo llamado "broadcasting" que permite operaciones siempre que las dimensiones sean compatibles. Las dimensiones son compatibles si son iguales o una de ellas es 1.</p>
+            </div>
+        </div>
+
+        <!-- Pestaña 3: PDF Tipos de Random -->
+        <div id="random-pdf" class="tab-content">
+            <h1>Guía Completa de Números Aleatorios en Python</h1>
+            <div class="pdf-container">
+                <iframe src="Tipos_De_Random.pdf" width="100%" height="100%" style="border: none;">
+                    Este navegador no soporta la visualización de PDF. 
+                    <a href="Tipos_De_Random.pdf">Descargar PDF</a>
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Pestaña 4: PDF Operaciones con Matrices -->
+        <div id="matrices-pdf" class="tab-content">
+            <h1>Operaciones con Matrices en Python - Guía Práctica</h1>
+            <div class="pdf-container">
+                <iframe src="Operaciones_y_Comandos_Para_Manipular_Matrices_en_Python.pdf" width="100%" height="100%" style="border: none;">
+                    Este navegador no soporta la visualización de PDF. 
+                    <a href="Operaciones_y_Comandos_Para_Manipular_Matrices_en_Python.pdf">Descargar PDF</a>
+                </iframe>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Documentación generada para aprendizaje | Python 3.x | <a href="#">Volver arriba</a></p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(event, tabId) {
+            // Ocultar todos los contenidos de pestañas
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove('active');
+            }
+            
+            // Desactivar todos los botones
+            const tabButtons = document.getElementsByClassName('tab-button');
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove('active');
+            }
+            
+            // Activar la pestaña seleccionada
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
